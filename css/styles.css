@@ -1,0 +1,218 @@
+/* A shared reading width keeps the navigation and résumé columns aligned. */
+:root {
+  --ink: #182523;
+  --green: #195545;
+  --paper: #faf9f5;
+  --line: #cbd2c9;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.container {
+  max-width: 1120px;
+  width: 91%;
+  margin-inline: auto;
+}
+
+a {
+  color: var(--green);
+  text-underline-offset: .2em;
+}
+
+a:focus-visible {
+  outline: 3px solid #dc7819;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -200vw;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: white;
+  z-index: 2;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Navigation and keyboard access */
+.nav-inner, .nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-inner {
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .9rem;
+}
+
+.monogram {
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  font: bold 1.35rem Georgia, serif;
+  padding: .45rem .65rem;
+}
+
+.nav {
+  gap: .1rem .7rem;
+}
+
+.nav-link {
+  color: var(--ink);
+  padding: .65rem .2rem;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+/* Introduction and certification card */
+.hero {
+  background: #193a33;
+  color: #fffdf4;
+  padding-block: clamp(2.8rem, 6vw, 5.4rem);
+}
+
+h1, h2, .credential-title {
+  font-family: Georgia, serif;
+}
+
+h1 {
+  margin: .45rem 0 1rem;
+  font-size: clamp(3.8rem, 8vw, 7.6rem);
+  line-height: .96;
+  font-weight: normal;
+  letter-spacing: -.06em;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: normal;
+  letter-spacing: -.035em;
+}
+
+h3 {
+  font-size: 1.18rem;
+  font-weight: bold;
+}
+
+.kicker, .metadata {
+  font: 700 .82rem/1.6 "Courier New", monospace;
+  letter-spacing: .065em;
+}
+
+.kicker {
+  text-transform: uppercase;
+}
+
+.hero .summary + a:focus-visible {
+  outline-color: white;
+}
+
+.hero .kicker {
+  color: #c9e4ba;
+}
+
+.summary {
+  max-width: 47ch;
+  font-size: 1.08rem;
+  margin-bottom: 1.35rem;
+}
+
+.hero .btn {
+  display: inline-block;
+  background: #d5eabe;
+  color: #153b2d;
+  padding: .6rem 1rem;
+  border-radius: .2rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.hero .btn:hover {
+  background: white;
+}
+
+.credential {
+  color: var(--ink);
+  background: #fffcf3;
+  border: 1px solid #d4d8c9;
+  border-top: 5px solid #aac390;
+  border-radius: .25rem;
+  padding: 1.6rem;
+}
+
+.credential .kicker {
+  color: var(--green);
+}
+
+.credential-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+/* Experience, education, and technical skills */
+.resume-body {
+  padding-block: 3rem;
+}
+
+.resume-section {
+  padding-block: 1.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.resume-section h2 {
+  margin: 0 0 1rem;
+}
+
+.metadata {
+  color: #495b51;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  list-style: none;
+  padding: 0;
+}
+
+.skill-list .badge {
+  display: inline-block;
+  background: #e7edde;
+  color: #254434;
+  border: 1px solid #d2ddc9;
+  font-size: .88rem;
+  font-weight: 500;
+  padding: .4rem .65rem;
+}
+
+/* Footer */
+footer {
+  background: #193a33;
+  color: white;
+  padding-block: 1.25rem;
+}
+
+footer a {
+  color: #e3f3d2;
+}

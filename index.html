@@ -7,29 +7,83 @@
   <meta name="description" content="Isaiah Swanke’s résumé, including computer science coursework, esports support experience, and web development projects.">
   <title>Isaiah Swanke | Résumé</title>
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <header class="container py-5">
-    <h1>Isaiah Swanke</h1>
-    <p class="lead">Computer Science Student · Springfield, Missouri</p>
-    <a href="https://github.com/chosenSaber" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+<body id="top">
+  <a class="skip-link" href="#resume">Skip to résumé</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="monogram" href="#top" aria-label="Isaiah Swanke, back to top">IS</a>
+      <nav class="nav" aria-label="Résumé sections">
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#education">Education</a>
+        <a class="nav-link" href="#skills">Skills</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <div class="container">
+        <div class="row align-items-center gy-4 gx-lg-5">
+          <div class="col-md-7 col-lg-8">
+            <p class="kicker mb-2">Computer science student · Aspiring game developer</p>
+            <h1 id="name">Isaiah Swanke</h1>
+            <p class="summary">I study computer science in Springfield, Missouri. I build websites, troubleshoot gaming PCs, and want to bring those skills into game development.</p>
+            <a class="btn btn-light" href="https://github.com/chosenSaber" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+          </div>
+          <div class="col-md-5 col-lg-4">
+            <aside class="card credential" aria-label="Certification">
+
+              <p class="kicker mb-2">Certiport certification</p>
+              <h2 class="credential-title">Information Technology Specialist</h2>
+              <p>HTML and CSS</p>
+              <a href="https://www.credly.com/users/isaiah-swanke" target="_blank" rel="noopener noreferrer">View my badges on Credly</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
-  <main class="container pb-5">
-    <section class="mb-4">
-      <h2>Education</h2>
-      <h3>Ozarks Technical Community College</h3>
-      <p>Associate degree studies in computer science, in progress. Coursework includes Computer Programming and Web Development I.</p>
-    </section>
-    <section class="mb-4">
-      <h2>Experience</h2>
-      <h3>Esports Assistant</h3>
-      <p>Ozarks Technical Community College · Work-study · Fall 2026</p>
-      <p>Support campus esports PCs, games, livestreams, and recordings.</p>
-    </section>
-    <section>
-      <h2>Technical skills</h2>
-      <p>C#, HTML, CSS, Bootstrap, Windows Command Prompt, and batch scripting (.bat).</p>
-    </section>
+  <main id="resume">
+    <div class="container resume-body">
+      <div class="row gx-lg-5">
+        <div class="col-lg-7">
+          <section class="resume-section" id="experience">
+            <h2>Experience</h2>
+            <h3>Esports Assistant</h3>
+            <p class="metadata">Ozarks Technical Community College · Fall 2026</p>
+            <ul>
+              <li>Troubleshoot gaming PCs and game software for campus esports.</li>
+              <li>Set up livestreams and recordings in OBS Studio, adjusting bitrate and encoder settings.</li>
+            </ul>
+          </section>
+        </div>
+        <div class="col-lg-5">
+          <section class="resume-section" id="education">
+            <h2>Education</h2>
+            <h3>Computer Science</h3>
+            <p>Ozarks Technical Community College<br>Associate degree studies in progress</p>
+            <p>Coursework includes Web Development I and Computer Programming.</p>
+          </section>
+          <section class="resume-section" id="skills">
+            <h2>Technical skills</h2>
+            <h3>Programming &amp; web</h3>
+            <ul class="skill-list">
+              <li class="badge rounded-pill">C#</li>
+              <li class="badge rounded-pill">HTML</li>
+              <li class="badge rounded-pill">CSS</li>
+              <li class="badge rounded-pill">Bootstrap</li>
+            </ul>
+            <h3>Tools &amp; support</h3>
+            <p>Windows Command Prompt and batch scripting (.bat), Git, GitHub, OBS Studio, and PC troubleshooting.</p>
+          </section>
+        </div>
+      </div>
+    </div>
   </main>
+  <footer>
+    <div class="container nav-inner">
+      <span>Isaiah Swanke · Springfield, Missouri</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
 </body>
 </html>
