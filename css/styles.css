@@ -216,3 +216,48 @@ footer {
 footer a {
   color: #e3f3d2;
 }
+
+.project-entry + .project-entry {
+  margin-top: 1.6rem;
+}
+
+/* Keep the résumé legible on a white sheet of paper. */
+@media print {
+  .site-header > .nav-inner, footer, #contact, .skip-link, .hero .btn {
+    display: none;
+  }
+
+  .hero, .credential {
+    background: white;
+    color: black;
+  }
+
+  .hero {
+    padding-block: 1rem;
+  }
+
+  .hero .kicker {
+    color: black;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .resume-body {
+    padding-block: .5rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  .resume-section {
+    padding-block: .8rem;
+  }
+
+  article, .credential {
+    break-inside: avoid;
+  }
+
+}

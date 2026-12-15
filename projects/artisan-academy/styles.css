@@ -1,0 +1,567 @@
+/* Load the local font used for headings. */
+@font-face {
+  font-family: "Workshop";
+  src: url("assets/heading.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Give the site colors names. For example, var(--copper) uses the copper color below. */
+:root {
+  --ink: #231f20;
+  --copper: #be662a;
+  --rust: #944917;
+  --paper: #fbfaf6;
+  --line: #cfcac1;
+}
+
+/* Include padding and borders when calculating an element’s width and height. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 Arial, sans-serif;
+}
+
+a {
+  color: var(--rust);
+  text-underline-offset: .22em;
+}
+
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid #2070aa;
+  outline-offset: 4px;
+}
+
+/* Center the content and give each page the same side margins. */
+.content-width {
+  width: min(88%, 1320px);
+  margin-inline: auto;
+}
+
+/* Show the skip link when a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  top: -6rem;
+  background: white;
+  padding: .7rem;
+  z-index: 5;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.site-header {
+  background: #fff;
+}
+
+/* Use Flexbox to line up items such as the logo and navigation links. */
+.header-layout, nav, .brand, .actions, .section-heading, .facts-layout, .footer-layout {
+  display: flex;
+  align-items: center;
+}
+
+.header-layout, .section-heading, .facts-layout, .footer-layout {
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.header-layout {
+  min-height: 80px;
+}
+
+.brand {
+  text-decoration: none;
+  gap: .55rem;
+  color: var(--ink);
+  line-height: .95;
+  font-weight: 900;
+  font-size: 1.45rem;
+}
+
+.brand img {
+  width: 64px;
+}
+
+.brand small {
+  display: block;
+  font-size: .74rem;
+  letter-spacing: .24em;
+  margin-top: .22rem;
+}
+
+nav {
+  gap: clamp(.8rem, 3vw, 3rem);
+}
+
+nav a {
+  font-weight: bold;
+  color: var(--ink);
+  text-decoration: none;
+  padding: .35rem 0;
+}
+
+/* Underline a navigation link on hover and mark the current page. */
+nav a:hover, nav [aria-current] {
+  text-decoration: underline 2px var(--copper);
+}
+
+.header-layout nav a:last-child {
+  background: var(--ink);
+  color: white;
+  padding: .65rem 1.1rem;
+}
+
+/* Give headings the same font, then set a different size for each heading level. */
+h1, h2, h3 {
+  font-family: Workshop, "Arial Narrow", Arial, sans-serif;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.01;
+}
+
+h1 {
+  font-size: clamp(3rem, 6.8vw, 7rem);
+  letter-spacing: -.035em;
+}
+
+h2 {
+  font-size: clamp(2.15rem, 4vw, 3.8rem);
+  letter-spacing: -.025em;
+}
+
+h3 {
+  font-size: clamp(1.65rem, 2.3vw, 2.35rem);
+}
+
+/* Use the crew photo as the background for the homepage introduction. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: #262321 url("assets/crew.webp") center 60% / cover no-repeat;
+}
+
+/* The overlay keeps the headline readable over the crew photo. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #211f1efc 0%, #211f1ef5 30%, #211f1edb 44%, #211f1e4d 69%, transparent 88%);
+}
+
+.hero-copy {
+  padding: clamp(3.8rem, 6.7vw, 7rem) 0;
+}
+
+.hero-copy > p:not(.overline) {
+  max-width: 28rem;
+  color: #f2eee9;
+  font-size: 1.1rem;
+  margin: 1.4rem 0 1.8rem;
+}
+
+h1 em {
+  font-style: normal;
+  color: #f2a466;
+}
+
+.overline, .facts-layout b {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .78rem;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 .85rem;
+}
+
+.hero .overline {
+  color: #ffd0a8;
+}
+
+.overline span {
+  width: 27px;
+  height: 3px;
+  background: currentColor;
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+
+/* Style links for actions like exploring courses so they look like buttons. */
+.button, .button-outline {
+  display: inline-block;
+  font-weight: bold;
+  padding: .75rem 1.25rem;
+  text-decoration: none;
+  color: white;
+  background: var(--rust);
+  border: 1px solid transparent;
+}
+
+.hero .button {
+  background: #f1a264;
+  color: #251e19;
+}
+
+.button-outline {
+  background: #231f2075;
+  border-color: #c7c1bb;
+}
+
+.button:hover, .button-outline:hover {
+  text-decoration: underline;
+}
+
+.training-facts {
+  background: #282624;
+  color: #fff;
+  border-top: 4px solid var(--copper);
+}
+
+.facts-layout {
+  min-height: 68px;
+  padding-block: .8rem;
+}
+
+.facts-layout span {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+}
+
+.facts-layout b {
+  margin: 0;
+  color: #e6a779;
+  letter-spacing: .08em;
+}
+
+.facts-layout a {
+  color: white;
+}
+
+.content-section {
+  padding-block: clamp(2.8rem, 5vw, 5rem);
+}
+
+.text-link {
+  font-weight: bold;
+}
+
+/* Place the four trade cards in equal-width columns on large screens. */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 1.8rem;
+  border: 1px solid var(--line);
+}
+
+.course-card {
+  display: block;
+  padding: clamp(1rem, 2vw, 2rem);
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.course-card + .course-card {
+  border-left: 1px solid var(--line);
+}
+
+.course-card:hover {
+  background: #f6ede2;
+}
+
+.course-card:hover h3 {
+  text-decoration: underline;
+}
+
+.course-card p {
+  margin: .7rem 0 0;
+  color: #4e4945;
+}
+
+/* Each trade uses a small CSS drawing in the directory and course list. */
+.trade-icon {
+  width: 52px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  color: var(--rust);
+  margin-bottom: 1.25rem;
+}
+
+.trade-icon::before {
+  content: "";
+  display: block;
+  border: 2px solid currentColor;
+}
+
+.drywall::before {
+  width: 35px;
+  height: 27px;
+  transform: skewY(-14deg);
+  box-shadow: 3px 3px #fff, 5px 5px currentColor;
+  background: linear-gradient(90deg, transparent 57%, currentColor 57% 61%, transparent 61%);
+}
+
+.framing::before {
+  width: 35px;
+  height: 32px;
+  transform: skewY(-12deg);
+  background: repeating-linear-gradient(90deg, transparent 0 7px, currentColor 7px 9px);
+}
+
+.ceilings::before {
+  width: 37px;
+  height: 28px;
+  transform: rotate(-25deg) skewX(22deg);
+  background: linear-gradient(90deg, transparent 47%, currentColor 48% 52%, transparent 53%), linear-gradient(transparent 47%, currentColor 48% 53%, transparent 54%);
+}
+
+.carpentry::before {
+  width: 40px;
+  height: 12px;
+  transform: rotate(-30deg);
+  box-shadow: 0 4px white, 0 6px currentColor;
+  background: repeating-linear-gradient(90deg, transparent 0 5px, currentColor 5px 6px) top left / 100% 4px no-repeat;
+}
+
+.employer-section, aside {
+  background: #ede8df;
+  padding: 2.8rem 0;
+}
+
+.employer-section .button {
+  flex: none;
+}
+
+/* Keep the title area compact on the four pages inside the site. */
+.page-intro {
+  padding: clamp(1.15rem, 2.4vw, 2rem) 0;
+  background: #292624;
+  color: white;
+  border-bottom: 4px solid var(--copper);
+}
+
+.page-intro h1 {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+}
+
+.page-intro p {
+  margin: .45rem 0 0;
+  color: #eee5dc;
+  font-size: 1.15rem;
+}
+
+.course-listing {
+  padding: 1.75rem 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.course-listing h2, aside h2 {
+  font-size: 2.3rem;
+}
+
+.course-listing p {
+  margin: .45rem 0;
+}
+
+/* Place the main information and its sidebar next to each other. */
+.content-columns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 5%;
+  align-items: start;
+}
+
+aside {
+  padding: 2rem;
+  border-top: 3px solid var(--copper);
+}
+
+address {
+  font-style: normal;
+  margin: 1rem 0;
+}
+
+/* Give the calendar seven equal-width columns and shared cell borders. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 1.5rem;
+  background: white;
+}
+
+caption {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+th, td {
+  border: 1px solid var(--line);
+  text-align: center;
+  padding: .7rem .1rem;
+}
+
+th {
+  background: var(--ink);
+  color: white;
+}
+
+/* Style the FAQ questions and answers. HTML details and summary handle opening and closing. */
+.faq-list {
+  max-width: 950px;
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.15rem;
+}
+
+details p {
+  max-width: 70ch;
+}
+
+footer {
+  background: white;
+  border-top: 1px solid var(--line);
+}
+
+/* Let the footer logo, address, and links wrap when they need more room. */
+.footer-layout {
+  min-height: 100px;
+  padding-block: 1rem;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+}
+
+.footer-layout nav {
+  flex-wrap: wrap;
+  gap: .25rem 1.2rem;
+}
+
+.footer-layout nav a {
+  font-size: .95rem;
+}
+
+.footer-layout img {
+  width: 78px;
+}
+
+/* The course cards step down from four columns to two, then one. */
+@media (max-width: 900px) {
+  .facts-layout span {
+    flex-direction: column;
+    gap: .2rem;
+  }
+
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .course-card:nth-child(3) {
+    border-left: 0;
+  }
+
+  .course-card:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* On small screens, stack the header and switch two-column sections to one column. */
+@media (max-width: 660px) {
+  .content-width {
+    width: 90%;
+  }
+
+  .header-layout {
+    flex-direction: column;
+    gap: .6rem;
+    align-items: flex-start;
+    padding-block: .8rem;
+  }
+
+  nav {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: .4rem 1rem;
+    font-size: .9rem;
+  }
+
+  .header-layout nav a:last-child {
+    padding: .35rem .55rem;
+  }
+
+  .hero {
+    background-position: 60% top;
+    background-size: auto 145px;
+    background-color: #24211f;
+  }
+
+  .hero::before {
+    background: linear-gradient(180deg, transparent 55px, #24211f 146px);
+  }
+
+  .hero-copy {
+    padding: 9rem 0 2rem;
+  }
+
+  .facts-layout {
+    flex-wrap: wrap;
+    gap: .8rem 1.4rem;
+  }
+
+  .section-heading, .footer-layout {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  .course-grid {
+    margin-top: 1rem;
+  }
+
+  .content-columns, .course-listing {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+  }
+
+  .course-listing .trade-icon {
+    margin: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card + .course-card {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
